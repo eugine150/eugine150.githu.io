@@ -2,25 +2,118 @@
 
 html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eugene - Free For Now</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUGENE AI - Ask Me Anything</title>
 <style>
-body{margin:0;font-family:Arial;text-align:center;background:#000;color:#fff}
-img{width:100%;max-width:500px;border-radius:15px}
-.btn{display:block;background:#FFD700;color:#000;padding:15px;margin:15px;border-radius:10px;font-weight:bold;text-decoration:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;text-align:center;padding-bottom:90px}
+.nyamira{background:#000;color:#FFD700;text-align:center;padding:12px;font-weight:bold;font-size:18px;border:3px solid #FF0000}
+.nyamira span{color:#fff;font-size:14px;font-weight:normal}
+.hero{padding:20px;background:linear-gradient(180deg,#0a1a3a,#000)}
+.hero img{width:100%;max-width:500px;border-radius:15px;border:2px solid #FFD700;margin:10px 0}
+.hero h1{color:#FFD700;font-size:42px}
+.hero h2{color:#fff;font-size:20px;margin:8px 0}
+.hero p{color:#ccc;font-size:15px;line-height:1.6;max-width:600px;margin:10px auto}
+.btn{display:inline-block;background:#FFD700;color:#000;padding:14px 28px;border-radius:30px;font-weight:bold;text-decoration:none;margin:8px}
+.btn2{display:inline-block;background:#25D366;color:#fff;padding:14px 28px;border-radius:30px;font-weight:bold;text-decoration:none;margin:8px}
+.card{background:#111;border:1px solid #333;border-radius:15px;padding:20px;margin:15px auto;max-width:500px;text-align:left}
+.card h3{color:#FFD700}.card p{color:#ddd;line-height:1.6;margin-top:8px}
+.poster{width:100%;max-width:500px;border-radius:15px;border:2px solid #FFD700;margin:15px auto;display:block}
+/* LIKE META AI CHAT */
+.chat-btn{position:fixed;bottom:20px;right:20px;background:linear-gradient(90deg,#0082FF,#0064E0);color:#fff;padding:15px 20px;border-radius:30px;font-weight:bold;cursor:pointer;z-index:999;box-shadow:0 4px 20px rgba(0,130,255,.5)}
+.chat-box{position:fixed;bottom:80px;right:15px;left:15px;max-width:420px;margin:auto;background:#fff;color:#000;border-radius:20px;display:none;z-index:1000;text-align:left;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.chat-head{background:linear-gradient(90deg,#0082FF,#0064E0);color:#fff;padding:15px;font-weight:bold}
+.chat-msgs{height:340px;overflow-y:auto;padding:15px;background:#F0F2F5}
+.msg{margin:8px 0;padding:11px 14px;border-radius:18px;line-height:1.6;font-size:14px;white-space:pre-line;max-width:85%}
+.bot{background:#fff;color:#000;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.user{background:#0082FF;color:#fff;margin-left:auto;text-align:right}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff}
+.quick button{background:#E7F3FF;color:#0064E0;border:none;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;font-weight:bold}
+.chat-input{display:flex;border-top:1px solid #ddd;background:#fff;padding:8px}
+.chat-input input{flex:1;padding:12px;background:#F0F2F5;color:#000;border:none;outline:none;border-radius:20px}
+.chat-input button{background:#0082FF;color:#fff;border:none;padding:12px 18px;font-weight:bold;cursor:pointer;border-radius:20px;margin-left:6px}
+.footer{padding:30px;color:#888;font-size:14px}
 </style>
 </head>
 <body>
-<img src="1796158289804.jpg">
-<h1>EUGENE</h1>
-<img src="1796158353540.jpg">
-<h2>FREE FOR NOW</h2>
-<img src="1796158263539.jpg">
-<a class="btn" href="https://wa.me/254700000000">WHATSAPP ME</a>
-<a class="btn" href="https://tiktok.com/@eugine">TIKTOK</a>
+<div class="nyamira">🇰🇪 PROUDLY FROM NYAMIRA, KENYA 🇰🇪<br><span>From Nyamira To The World!</span></div>
+<div class="hero">
+<h1>EUGENE AI</h1>
+<h2>Ask Me ANYTHING! Like Meta AI!</h2>
+<p>By <b>Eugine Angwenyi MIGOSI Moturi, Age 16, Nyamira Kenya</b><br>From Nyamira To The World!<br><b style="color:#FFD700">FREE FOR NOW - To Build Trust.</b></p>
+<a class="btn" href="https://wa.me/254700000000">Chat on WhatsApp</a>
+<a class="btn2" href="mailto:eugineai@gmail.com">Email Me</a>
+</div>
+<div style="padding:0 20px"><h2 style="color:#FFD700">A Boy With A Dream Built AI For Africa</h2><p style="color:#ddd;line-height:1.7;max-width:600px;margin:15px auto">My name is Eugine Angwenyi MIGOSI Moturi. 16, Nyamira, Kenya. Dream Country: USA. I speak English & Kiswahili. Ask me ANYTHING - Maths, Farming, Study, Coding, Life. FREE. Works even without internet!</p></div>
+<div style="padding:20px">
+<div class="card"><h3>🧮 Maths</h3><p>Any Maths question, step by step.</p></div>
+<div class="card"><h3>🌾 Farming</h3><p>Tea, maize, soil, weather, Nyamira.</p></div>
+<div class="card"><h3>📚 Study / Kiswahili</h3><p>Homework, English, Kiswahili, Science.</p></div>
+<div class="card"><h3>💻 Coding + ANYTHING</h3><p>Ask me ANY question - Online or Offline!</p></div>
+</div>
+<div class="footer"><p>© 2026 EUGENE AI - By Eugine Angwenyi MIGOSI Moturi - From Nyamira To The World!</p></div>
+
+<div class="chat-btn" onclick="toggleChat()">💬 Ask EUGENE AI</div>
+<div class="chat-box" id="chatBox">
+<div class="chat-head">🤖 EUGENE AI - Like Meta AI <span style="float:right;cursor:pointer" onclick="toggleChat()">X</span></div>
+<div class="chat-msgs" id="msgs"></div>
+<div class="quick">
+<button onclick="quick('What is the capital of USA?')">🌍 Capital?</button>
+<button onclick="quick('Explain photosynthesis')">🌱 Science</button>
+<button onclick="quick('Write a story about a lion')">🦁 Story</button>
+<button onclick="quick('How do I grow tea in Nyamira?')">🌾 Tea</button>
+</div>
+<div class="chat-input"><input id="input" placeholder="Ask EUGENE AI anything..." onkeypress="if(event.key==='Enter')send()"><button onclick="send()">Send</button></div>
+</div>
+
+<script>
+let userName="";let chatHistory=[];
+function toggleChat(){var b=document.getElementById('chatBox');var o=b.style.display==='block';b.style.display=o?'none':'block';if(!o && document.getElementById('msgs').innerHTML===""){addBot("Hello! I am EUGENE AI 🤖\nBuilt by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira.\n\nJust like Meta AI, you can ask me anything!\n\nWhat is your name?");}}
+function addBot(t){var m=document.getElementById('msgs');m.innerHTML+='<div class="msg bot">'+t.replace(/</g,'&lt;')+'</div>';m.scrollTop=m.scrollHeight}
+function addUser(t){var m=document.getElementById('msgs');m.innerHTML+='<div class="msg user">'+t.replace(/</g,'&lt;')+'</div>';m.scrollTop=m.scrollHeight}
+function quick(t){document.getElementById('input').value=t;send()}
+function offlineAnswer(text){
+let t=text.toLowerCase();
+if(t.includes("capital")&&t.includes("usa")) return "The capital of USA is Washington D.C. 🇺🇸 Your dream country, "+userName+"!";
+if(t.includes("capital")&&t.includes("kenya")) return "The capital of Kenya is Nairobi 🇰🇪";
+if(t.includes("capital")&&t.includes("france")) return "The capital of France is Paris 🇫🇷";
+if(t.includes("photosynthesis")) return "Photosynthesis is how plants make food using sunlight, water and CO2. Sunlight + Water + CO2 = Sugar + Oxygen. That's why trees give us air!";
+if(t.includes("story")||t.includes("lion")) return "Once in Maasai Mara, there was a brave lion named Simba. He was small but kind. He helped all animals and became King not by fear, but by kindness. The End. 🦁";
+if(t.includes("tea")) return "To grow tea in Nyamira: Plant in rich soil, spacing 60cm, need rain, prune every year, pick 2 leaves + bud. Tea loves cool weather!";
+if(t.includes("maize")||t.includes("corn")) return "To grow maize: Plant at start of rains, spacing 75cm x 30cm, apply manure, weed after 2 weeks, harvest when leaves turn brown.";
+if(t.includes("hello")||t.includes("hi")||t.includes("jambo")) return "Jambo "+userName+"! 😊 Karibu sana! How can I help you today? Ask me Maths, Farming, Science!";
+if(t.includes("who are you")||t.includes("your name")) return "I am EUGENE AI, built by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira Kenya. From Nyamira To The World!";
+if(t.includes("kiswahili")||t.includes("swahili")) return "Kiswahili ni lugha nzuri! Mfano: Jambo = Hello, Asante = Thank you, Karibu = Welcome. Unataka kujifunza nini?";
+if(t.includes("math")||t.includes("maths")||t.includes("+")) return "Maths is easy! Tell me your sum like '12 + 8' or 'What is 5 x 6?' and I will solve step by step!";
+if(t.includes("thank")) return "Asante sana "+userName+"! You are welcome! Tell your friends about EUGENE AI - FREE FOR NOW!";
+if(t.includes("eugine")||t.includes("eugene")) return "Eugine Angwenyi MIGOSI Moturi is my builder! 16 years, Nyamira, Kenya. Dream Country USA. He built me for Africa!";
+return null;
+}
+async function send(){
+var inp=document.getElementById('input');var text=inp.value.trim();if(!text)return;addUser(text);inp.value='';
+var ty=document.createElement('div');ty.className='msg bot';ty.id='typing';ty.innerText='EUGENE AI is thinking...';document.getElementById('msgs').appendChild(ty);
+if(!userName && chatHistory.length===0){userName=text;document.getElementById('typing').remove();addBot("Karibu sana, "+userName+"! 😊\nI work ONLINE + OFFLINE, just like Meta AI!\nAsk me anything - Maths, Farming, Science, Story, Life!");chatHistory.push(text);return;}
+chatHistory.push(text);
+let off=offlineAnswer(text);
+if(off){document.getElementById('typing').remove();addBot(off+" \n\n[Offline Mode ✅]");return;}
+try{
+let prompt="You are EUGENE AI, built by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira Kenya. Help Africa. Speak simple English, sometimes Kiswahili if user uses Kiswahili. Be kind, short, helpful like Meta AI. User name is "+userName+". User asks: "+text;
+let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+let ans=await res.text();
+document.getElementById('typing').remove();
+if(!ans||ans.length<2) throw new Error("empty");
+addBot(ans.slice(0,1500)+" \n\n[Online Mode 🌐]");
+}catch(e){
+document.getElementById('typing').remove();
+addBot("Great question "+userName+"! I am offline right now. Try again when you have internet, or ask me about Maths, Farming, Tea, Kiswahili, Lion Story, Capitals - those I know offline! \n\n[Offline Mode ✅]");
+}
+}
+</script>
 </body>
 </html>
+
 
 
