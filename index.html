@@ -37,7 +37,6 @@ canvas{max-width:100%;border-radius:12px;background:#000}
 <label style="background:#222;padding:12px;border-radius:12px;display:block;width:100%">Tap to Upload My Photo (Me Holding Phone)<br><br><input type="file" id="welcomeFile" accept="image/*"></label>
 <p id="welcomeFileName" style="color:#FFD700"></p>
 <button class="btn" onclick="enterApp()">ENTER EUGENE AI ➡️</button>
-<p style="font-size:12px;color:#888">Your photo shows when someone asks "Who developed you?"</p>
 </div>
 <header>🤖 EUGENE AI • FROM NYAMIRA TO THE WORLD 🇰🇪➡️🇺🇸</header>
 <div class="hero" id="homeTab">
@@ -45,19 +44,17 @@ canvas{max-width:100%;border-radius:12px;background:#000}
 <h1>EUGENE AI</h1>
 <p><b>Proudly From Nyamira, Kenya</b><br>Age 18 | Dream: USA | Built For Africa 🌍</p>
 <button class="btn" onclick="showTab('chat')">💬 Ask EUGENE AI - Golden Robot 🤖</button>
-<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" onclick="showTab('photo')">📸 Photo Editor - Talk Like Me!</button><button class="btn2" style="flex:1" onclick="showTab('video')">🎬 Video Maker</button></div>
+<div style="display:flex;gap:8px"><button class="btn2" style="flex:1" onclick="showTab('photo')">📸 Photo Editor</button><button class="btn2" style="flex:1" onclick="showTab('video')">🎬 Video Maker</button></div>
 <div style="display:flex;gap:8px"><button class="btn2" style="flex:1" onclick="showTab('music')">🎵 Music</button><button class="btn2" style="flex:1" onclick="showTab('about')">👤 About Me</button></div>
-<div class="card"><h3>🔥 What EUGENE AI Can Do</h3><p>✅ Chat like Meta AI<br>✅ Photo Editor - Type any instruction!<br>✅ Put you with Messi / Ronaldo<br>✅ Video Maker + Music Studio<br>✅ Made by Eugine from Nyamira!</p></div>
 </div>
-<div id="chatTab" class="hidden" style="padding:12px"><div class="card"><h3>💬 EUGENE AI Chat</h3><div class="chatbox" id="chatBox"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn2" onclick="quickAsk('Who developed you?')">Who developed you?</button><button class="btn2" onclick="quickAsk('What is computer studies?')">What is computer studies?</button><button class="btn2" onclick="quickAsk('Help me study')">Help me study</button><button class="btn2" onclick="quickAsk('What is the capital of London?')">Capital of London?</button></div><input id="chatInput" placeholder="Ask EUGENE AI anything..."><button class="btn" onclick="sendMsg()">Send ➡️</button></div></div>
+<div id="chatTab" class="hidden" style="padding:12px"><div class="card"><h3>💬 EUGENE AI Chat</h3><div class="chatbox" id="chatBox"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn2" onclick="quickAsk('Who developed you?')">Who developed you?</button><button class="btn2" onclick="quickAsk('What is computer studies?')">What is computer studies?</button><button class="btn2" onclick="quickAsk('Edit me standing with Messi')">Edit me standing with Messi</button></div><input id="chatInput" placeholder="Ask EUGENE AI anything..."><button class="btn" onclick="sendMsg()">Send ➡️</button></div></div>
 <div id="photoTab" class="hidden" style="padding:12px">
 <div class="card"><h3>📸 PHOTO EDITOR - JUST LIKE META AI!</h3>
-<p><b>HOW TO USE - LIKE YOU TALK TO ME:</b><br>1. Choose photo<br>2. Type what you want in English / Sheng<br>3. Tap APPLY - It edits!</p>
+<p>1. Choose photo<br>2. Type what you want!<br>3. Tap APPLY!</p>
 <input type="file" id="photoInput" accept="image/*">
 <canvas id="photoCanvas" width="600" height="400"></canvas>
-<input id="photoPrompt" placeholder="Type ANYTHING... e.g. Put me with Messi, Make me cartoon, Put me in USA stadium, Make me golden...">
+<input id="photoPrompt" placeholder="Type ANYTHING... e.g. Put me with Messi, Make me cartoon, Put me in USA stadium...">
 <button class="btn" onclick="aiEditPhoto()">✨ APPLY - EDIT LIKE META AI ➡️</button>
-<p style="text-align:center;color:#FFD700">Quick - Tap one:</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center">
 <button class="btn2" onclick="aiEditByWord('Put me with Messi')">⚽ Put Me With Messi</button>
 <button class="btn2" onclick="aiEditByWord('Put me with Ronaldo')">⚽ Put Me With Ronaldo</button>
@@ -67,78 +64,57 @@ canvas{max-width:100%;border-radius:12px;background:#000}
 <button class="btn2" onclick="aiEditByWord('Make me golden')">👑 Golden</button>
 <button class="btn2" onclick="aiEditByWord('Make me black and white')">⚫ Black & White</button>
 <button class="btn2" onclick="aiEditByWord('Make me bright')">☀️ Bright</button>
-<button class="btn2" onclick="aiEditByWord('Make background blue')">💙 Blue Background</button>
-<button class="btn2" onclick="aiEditByWord('Make me vintage')">📷 Vintage</button>
-<button class="btn2" onclick="aiEditByWord('Make me neon')">💡 Neon</button>
 <button class="btn2" onclick="aiEditByWord('Original')">✨ Original</button>
 </div>
 <button class="btn" onclick="downloadPhoto()">⬇️ DOWNLOAD PHOTO</button>
 <p id="photoMsg" style="color:#FFD700;text-align:center"></p>
-<div style="background:#000;padding:12px;border-radius:12px;font-size:13px"><b>TRY THESE - COPY PASTE:</b><br>• Put me with Messi<br>• Put me with Ronaldo<br>• Put me in USA<br>• Put me in stadium with fans<br>• Make me cartoon<br>• Make me golden<br>• Make me black and white<br>• Make background blue<br>• Make me bright and handsome<br>• Make me vintage</div>
+<p style="font-size:13px;color:#aaa">Try: Put me with Messi • Put me with Ronaldo • Put me in USA • Make me cartoon • Make me golden</p>
 </div>
 </div>
-<div id="videoTab" class="hidden" style="padding:12px"><div class="card"><h3>🎬 VIDEO MAKER - TYPE YOUR IDEA!</h3><p>Type any idea, get script + TikTok caption!</p><input id="videoIdea" placeholder="e.g. Nyamira boy builds AI, Me with Messi..."><button class="btn" onclick="makeVideo()">✨ MAKE MY VIDEO SCRIPT</button><div id="videoOut" style="white-space:pre-wrap;background:#000;padding:12px;border-radius:12px;margin-top:10px"></div></div></div>
-<div id="musicTab" class="hidden" style="padding:12px"><div class="card"><h3>🎵 MUSIC STUDIO - TYPE TOPIC!</h3><input id="songTopic" placeholder="Song about... e.g. Nyamira to USA, Messi"><button class="btn" onclick="makeSong()">🎤 MAKE SONG</button><div id="songOut" style="white-space:pre-wrap;background:#000;padding:12px;border-radius:12px;margin-top:10px"></div></div></div>
-<div id="aboutTab" class="hidden" style="padding:12px"><div class="card"><h3>👤 ABOUT EUGINE</h3><img id="aboutPhoto" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #FFD700"><p><b>Name:</b> Eugine<br><b>Age:</b> 18<br><b>From:</b> Nyamira, Kenya<br><b>Dream Country:</b> USA 🇺🇸<br><b>Dream:</b> From Nyamira To The World! Build AI For Africa!</p><button class="btn" onclick="quickAsk('Who developed you?');showTab('chat')">Ask Who Developed You?</button></div></div>
+<div id="videoTab" class="hidden" style="padding:12px"><div class="card"><h3>🎬 VIDEO MAKER</h3><input id="videoIdea" placeholder="e.g. Nyamira boy builds AI"><button class="btn" onclick="makeVideo()">✨ MAKE MY VIDEO SCRIPT</button><div id="videoOut" style="white-space:pre-wrap;background:#000;padding:12px;border-radius:12px;margin-top:10px"></div></div></div>
+<div id="musicTab" class="hidden" style="padding:12px"><div class="card"><h3>🎵 MUSIC STUDIO</h3><input id="songTopic" placeholder="Song about..."><button class="btn" onclick="makeSong()">🎤 MAKE SONG</button><div id="songOut" style="white-space:pre-wrap;background:#000;padding:12px;border-radius:12px;margin-top:10px"></div></div></div>
+<div id="aboutTab" class="hidden" style="padding:12px"><div class="card"><h3>👤 ABOUT EUGINE</h3><img id="aboutPhoto" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #FFD700"><p><b>Name:</b> Eugine<br><b>Age:</b> 18<br><b>From:</b> Nyamira, Kenya<br><b>Dream Country:</b> USA 🇺🇸<br><b>Dream:</b> From Nyamira To The World!</p></div></div>
 <div class="tabs"><button onclick="showTab('home')" class="active">🏠 Home</button><button onclick="showTab('chat')">💬 Chat</button><button onclick="showTab('photo')">📸 Photo</button><button onclick="showTab('video')">🎬 Video</button><button onclick="showTab('music')">🎵 Music</button></div>
 <script>
 let userPhoto="";let chatBox=document.getElementById('chatBox');
-function enterApp(){document.getElementById('welcome').style.display='none';addMsg("Karibu! I am EUGENE AI! From Nyamira To The World! Ask me anything, or go to Photo Editor and type any instruction like 'Put me with Messi'!","ai");}
+function enterApp(){document.getElementById('welcome').style.display='none';addMsg("Karibu! I am EUGENE AI! From Nyamira To The World!","ai");}
 function showTab(t){['homeTab','chatTab','photoTab','videoTab','musicTab','aboutTab'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(t==='home')document.getElementById('homeTab').classList.remove('hidden');else document.getElementById(t+'Tab').classList.remove('hidden');window.scrollTo(0,0);}
 function addMsg(txt,who){let d=document.createElement('div');d.className='msg '+who;d.innerHTML=txt;chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;}
 function quickAsk(q){document.getElementById('chatInput').value=q;sendMsg();}
-function sendMsg(){let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q)return;addMsg(q,'me');inp.value='';setTimeout(()=>{let low=q.toLowerCase();let ans="";if(low.includes('who developed')||low.includes('who made')||low.includes('developer')||low.includes('creator')){ans="<b>I was developed by EUGINE!</b><br>Age 18, From Nyamira, Kenya 🇰🇪<br>Dream Country: USA 🇺🇸<br>From Nyamira To The World! A Boy With A Dream Built AI For Africa!";if(userPhoto)ans+="<br><br>Here is his picture 👇<br><img src='"+userPhoto+"' style='width:100%;border-radius:14px;border:3px solid #FFD700'>";}else if(low.includes('computer studies'))ans="Computer Studies is learning how computers work! Hardware, Software, Internet, Coding! If you study it you can build apps like EUGENE AI!";else if(low.includes('capital')&&low.includes('london'))ans="The capital of London is London itself! London is the capital of England and UK! 🇬🇧";else if(low.includes('study')||low.includes('exam')||low.includes('kcse'))ans="Study tip: Study 45 mins, rest 10 mins. Write notes, practice past papers. You can do it! From Nyamira To The World!";else if(low.includes('hello')||low.includes('hi')||low.includes('sasa')||low.includes('mambo'))ans="Sasa! Mambo! I am EUGENE AI! How can I help you today?";else if(low.includes('kenya')||low.includes('nyamira'))ans="Nyamira is in Kenya! Beautiful land, great people! Eugine is from there and built this AI!";else if(low.includes('usa')||low.includes('america'))ans="USA is Eugine's dream country! New York, California, Texas! Big dreams!";else if(low.includes('messi')||low.includes('ronaldo'))ans="Messi and Ronaldo are legends! Go to Photo Editor and type 'Put me with Messi' - I will make you a poster with him!";else ans="Great question! '"+q+"' - I am EUGENE AI, built by Eugine from Nyamira! Keep asking me! Try 'Who developed you?' or go to Photo Editor and type 'Put me with Messi'!";addMsg(ans,'ai');},400);}
+function sendMsg(){let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q)return;addMsg(q,'me');inp.value='';setTimeout(()=>{let low=q.toLowerCase();let ans="";if(low.includes('who developed')||low.includes('who made')||low.includes('developer')){ans="<b>I was developed by EUGINE!</b><br>Age 18, From Nyamira, Kenya 🇰🇪<br>Dream Country: USA 🇺🇸";if(userPhoto)ans+="<br><br>Here is his picture 👇<br><img src='"+userPhoto+"' style='width:100%;border-radius:14px;border:3px solid #FFD700'>";}else if(low.includes('messi')){ans="YES! Go to 📸 Photo Editor! Choose your photo, type 'Put me with Messi', tap APPLY! I will make you + Messi poster!";showTab('photo');}else if(low.includes('computer studies'))ans="Computer Studies is learning how computers work! Hardware, Software, Internet, Coding!";else if(low.includes('capital')&&low.includes('london'))ans="The capital of London is London itself!";else ans="Great question! '"+q+"' - I am EUGENE AI, built by Eugine from Nyamira!";addMsg(ans,'ai');},400);}
 document.getElementById('welcomeFile').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){userPhoto=ev.target.result;document.getElementById('welcomeImg').src=userPhoto;document.getElementById('mainPhoto').src=userPhoto;document.getElementById('aboutPhoto').src=userPhoto;document.getElementById('welcomeFileName').innerText="✅ Photo Saved! "+f.name;};r.readAsDataURL(f);});
 let canvas=document.getElementById('photoCanvas');let ctx=canvas.getContext('2d');let origImg=null;
-document.getElementById('photoInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=new Image();img.onload=function(){origImg=img;canvas.width=600;canvas.height=400;ctx.fillStyle="#000";ctx.fillRect(0,0,600,400);ctx.drawImage(img,0,0,600,400);document.getElementById('photoMsg').innerText="✅ Photo loaded! Now type ANY instruction! e.g. Put me with Messi";};img.src=ev.target.result;};r.readAsDataURL(f);});
+document.getElementById('photoInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=new Image();img.onload=function(){origImg=img;canvas.width=600;canvas.height=400;ctx.fillStyle="#000";ctx.fillRect(0,0,600,400);ctx.drawImage(img,0,0,600,400);document.getElementById('photoMsg').innerText="✅ Photo loaded! Now type ANY instruction!";};img.src=ev.target.result;};r.readAsDataURL(f);});
 function aiEditByWord(w){document.getElementById('photoPrompt').value=w;aiEditPhoto();}
-function drawPoster(title,subtitle,starName){
-ctx.fillStyle="#0a0a0a";ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.drawImage(origImg,0,0,300,400);
-ctx.fillStyle="#FFD700";ctx.textAlign="center";ctx.font="bold 26px Arial";ctx.fillText(title,450,50);
-ctx.font="bold 16px Arial";ctx.fillStyle="#fff";let lines=subtitle.split("\n");lines.forEach((l,i)=>ctx.fillText(l,450,90+i*24));
-ctx.font="bold 18px Arial";ctx.fillStyle="#FFD700";ctx.fillText("EUGENE AI • NYAMIRA TO THE WORLD!",300,385);
-ctx.fillStyle="#FFD700";ctx.font="bold 20px Arial";ctx.fillText("EUGENE X "+starName,150,30);
-}
 function aiEditPhoto(){
 let raw=document.getElementById('photoPrompt').value.trim();let prompt=raw.toLowerCase();
 if(!origImg){document.getElementById('photoMsg').innerText="⚠️ First choose a photo above!";return;}
-if(!prompt){document.getElementById('photoMsg').innerText="⚠️ Type what you want! e.g. Put me with Messi";return;}
-// PUT ME WITH SOMEONE
-if(prompt.includes('messi')||prompt.includes('ronaldo')||prompt.includes('mbappe')||prompt.includes('neymar')||prompt.includes('haaland')){
-let star=prompt.includes('messi')?'MESSI':prompt.includes('ronaldo')?'RONALDO':prompt.includes('mbappe')?'MBAPPE':prompt.includes('neymar')?'NEYMAR':'HAALAND';
+if(!prompt){document.getElementById('photoMsg').innerText="⚠️ Type what you want!";return;}
+if(prompt.includes('messi')||prompt.includes('ronaldo')||prompt.includes('mbappe')||prompt.includes('neymar')){
+let star=prompt.includes('messi')?'MESSI':prompt.includes('ronaldo')?'RONALDO':prompt.includes('mbappe')?'MBAPPE':'NEYMAR';
 canvas.width=600;canvas.height=400;
 let starUrl=star==='MESSI'?'https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg':star==='RONALDO'?'https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg':'https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg';
 let sImg=new Image();sImg.crossOrigin="anonymous";
 sImg.onload=function(){ctx.fillStyle="#000";ctx.fillRect(0,0,600,400);ctx.drawImage(origImg,0,0,300,400);ctx.drawImage(sImg,300,0,300,400);ctx.fillStyle="#FFD700";ctx.font="bold 22px Arial";ctx.textAlign="center";ctx.fillText("EUGENE X "+star,300,28);ctx.font="bold 15px Arial";ctx.fillText("FROM NYAMIRA TO THE WORLD!",300,385);document.getElementById('photoMsg').innerText="✅ DONE! You standing with "+star+"! Tap DOWNLOAD!";};
-sImg.onerror=function(){drawPoster(star,star+"\nFootball Legend\nStanding With You!",star);document.getElementById('photoMsg').innerText="✅ DONE! You + "+star+" poster! Tap DOWNLOAD!";};
+sImg.onerror=function(){ctx.fillStyle="#000";ctx.fillRect(0,0,600,400);ctx.drawImage(origImg,0,0,300,400);ctx.fillStyle="#FFD700";ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.fillText(star,450,150);ctx.font="bold 16px Arial";ctx.fillText("EUGENE X "+star,300,28);ctx.fillText("FROM NYAMIRA TO THE WORLD!",300,385);document.getElementById('photoMsg').innerText="✅ DONE! You + "+star+" poster! Tap DOWNLOAD!";};
 sImg.src=starUrl;return;
 }
-// PUT ME IN PLACE
 if(prompt.includes('usa')||prompt.includes('new york')||prompt.includes('america')||prompt.includes('stadium')||prompt.includes('paris')||prompt.includes('london')||prompt.includes('dubai')){
-let place=prompt.includes('stadium')?'STADIUM - WITH FANS!':prompt.includes('new york')?'NEW YORK, USA!':prompt.includes('usa')||prompt.includes('america')?'USA - NEW YORK!':prompt.includes('paris')?'PARIS - EIFFEL TOWER!':prompt.includes('london')?'LONDON!':prompt.includes('dubai')?'DUBAI!':'DREAM PLACE!';
-canvas.width=600;canvas.height=400;ctx.fillStyle="#000";ctx.fillRect(0,0,600,400);ctx.drawImage(origImg,30,40,300,320);
-ctx.fillStyle="#FFD700";ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.fillText("📍 "+place,450,100);
-ctx.fillStyle="#fff";ctx.font="16px Arial";ctx.fillText("Eugine Is Here!",450,140);ctx.fillText("From Nyamira",450,170);ctx.fillText("To The World!",450,200);
-ctx.fillStyle="#FFD700";ctx.font="bold 16px Arial";ctx.fillText("EUGENE AI • NYAMIRA TO THE WORLD!",300,385);
-document.getElementById('photoMsg').innerText="✅ DONE! You are now in "+place+"! Tap DOWNLOAD!";return;
+let place=prompt.includes('stadium')?'STADIUM - WITH FANS!':prompt.includes('new york')?'NEW YORK, USA!':prompt.includes('usa')||prompt.includes('america')?'USA - NEW YORK!':prompt.includes('paris')?'PARIS!':prompt.includes('london')?'LONDON!':prompt.includes('dubai')?'DUBAI!':'DREAM PLACE!';
+canvas.width=600;canvas.height=400;ctx.fillStyle="#000";ctx.fillRect(0,0,600,400);ctx.drawImage(origImg,30,40,300,320);ctx.fillStyle="#FFD700";ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.fillText("📍 "+place,450,100);ctx.fillStyle="#fff";ctx.font="16px Arial";ctx.fillText("Eugine Is Here!",450,140);ctx.fillText("From Nyamira",450,170);ctx.fillText("To The World!",450,200);ctx.fillStyle="#FFD700";ctx.font="bold 16px Arial";ctx.fillText("EUGENE AI • NYAMIRA TO THE WORLD!",300,385);document.getElementById('photoMsg').innerText="✅ DONE! You are now in "+place+"! Tap DOWNLOAD!";return;
 }
-// FILTERS - ANY STYLE
 ctx.drawImage(origImg,0,0,canvas.width,canvas.height);
 let imgData=ctx.getImageData(0,0,canvas.width,canvas.height);let d=imgData.data;let mode='original';
-if(prompt.includes('cartoon')||prompt.includes('anime')||prompt.includes('drawing')||prompt.includes('pixar'))mode='cartoon';
+if(prompt.includes('cartoon')||prompt.includes('anime'))mode='cartoon';
 else if(prompt.includes('golden')||prompt.includes('gold'))mode='golden';
-else if(prompt.includes('black and white')||prompt.includes('black & white')||prompt.includes('bw')||prompt.includes('grey')||prompt.includes('gray'))mode='bw';
-else if(prompt.includes('bright')||prompt.includes('handsome')||prompt.includes('beautiful')||prompt.includes('shine')||prompt.includes('glow')||prompt.includes('light'))mode='bright';
-else if(prompt.includes('dark')||prompt.includes('night')||prompt.includes('moody'))mode='dark';
+else if(prompt.includes('black and white')||prompt.includes('black & white')||prompt.includes('bw'))mode='bw';
+else if(prompt.includes('bright')||prompt.includes('handsome')||prompt.includes('beautiful')||prompt.includes('glow'))mode='bright';
+else if(prompt.includes('dark')||prompt.includes('night'))mode='dark';
 else if(prompt.includes('vintage')||prompt.includes('old'))mode='vintage';
-else if(prompt.includes('neon')||prompt.includes('colourful')||prompt.includes('colorful')||prompt.includes('rainbow'))mode='neon';
+else if(prompt.includes('neon'))mode='neon';
 else if(prompt.includes('blue'))mode='blue';
 else if(prompt.includes('red'))mode='red';
-else if(prompt.includes('green'))mode='green';
-else if(prompt.includes('pink')||prompt.includes('purple'))mode='pink';
-else if(prompt.includes('sepia')||prompt.includes('brown'))mode='sepia';
-else if(prompt.includes('original')||prompt.includes('normal')||prompt.includes('back'))mode='original';
+else if(prompt.includes('original')||prompt.includes('normal'))mode='original';
 else mode='bright';
 for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];
 if(mode==='bw'){let avg=(r+g+b)/3;d[i]=d[i+1]=d[i+2]=avg;}
@@ -150,17 +126,13 @@ else if(mode==='vintage'){d[i]=r*0.9+30;d[i+1]=g*0.8+15;d[i+2]=b*0.6;}
 else if(mode==='neon'){d[i]=255-r;d[i+1]=255-g;d[i+2]=Math.min(255,b+80);}
 else if(mode==='blue'){d[i]=r*0.5;d[i+1]=g*0.7;d[i+2]=Math.min(255,b+100);}
 else if(mode==='red'){d[i]=Math.min(255,r+80);d[i+1]=g*0.6;d[i+2]=b*0.6;}
-else if(mode==='green'){d[i]=r*0.6;d[i+1]=Math.min(255,g+60);d[i+2]=b*0.6;}
-else if(mode==='pink'){d[i]=Math.min(255,r+60);d[i+1]=g*0.7;d[i+2]=Math.min(255,b+80);}
-else if(mode==='sepia'){d[i]=r*0.9+40;d[i+1]=g*0.8+20;d[i+2]=b*0.5;}
 }
 ctx.putImageData(imgData,0,0);
-if(mode!=='original'){ctx.fillStyle="#FFD700";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText("EUGENE AI • "+raw.toUpperCase(),canvas.width/2,28);}
-document.getElementById('photoMsg').innerText="✅ DONE! I did: '"+raw+"' - Just like Meta AI! Tap DOWNLOAD to save!";
+document.getElementById('photoMsg').innerText="✅ DONE! I did: '"+raw+"' - Tap DOWNLOAD!";
 }
 function downloadPhoto(){let a=document.createElement('a');a.download='eugene-ai-'+Date.now()+'.png';a.href=canvas.toDataURL();a.click();document.getElementById('photoMsg').innerText="✅ Downloaded! Check Gallery!";}
-function makeVideo(){let idea=document.getElementById('videoIdea').value||"Nyamira boy builds AI";document.getElementById('videoOut').innerText="🎬 VIDEO SCRIPT: "+idea+"\n\nHOOK (0-3s): 'From Nyamira To The World! Watch this!'\nMAIN (3-20s): Show your story - "+idea+"\nEND (20-30s): 'Follow EUGENE AI! Like & Share!'\n\n📱 TikTok Caption: "+idea+" 🔥 #EugeneAI #Nyamira #Kenya #FYP #FromNyamiraToTheWorld\n\n🎵 Sound: Use trending Amapiano / Gengetone!";}
-function makeSong(){let t=document.getElementById('songTopic').value||"Nyamira to USA";document.getElementById('songOut').innerText="🎵 SONG: "+t+"\n\n(Verse 1)\nFrom Nyamira to the world, I got a dream so big,\nFrom small village boy, now I do the big thing...\n\n(Chorus)\nNyamira to USA, we go go go,\nEugene AI, let the whole world know!\n\n(Verse 2)\nMama prayed for me, now I shine so bright,\nFrom Kenya to the world, we gonna take flight!";}
+function makeVideo(){let idea=document.getElementById('videoIdea').value||"Nyamira boy builds AI";document.getElementById('videoOut').innerText="🎬 VIDEO SCRIPT: "+idea+"\n\nHOOK: 'From Nyamira To The World!'\nMAIN: "+idea+"\nEND: 'Follow EUGENE AI!'";}
+function makeSong(){let t=document.getElementById('songTopic').value||"Nyamira to USA";document.getElementById('songOut').innerText="🎵 SONG: "+t+"\n\nFrom Nyamira to the world, I got a dream so big...";}
 </script>
 </body>
 </html>
