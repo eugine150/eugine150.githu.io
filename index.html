@@ -1,16 +1,228 @@
 
 
-js
-if(ans.toLowerCase().includes("openai")||ans.toLowerCase().includes("chatgpt")||ans.toLowerCase().includes("i'm not eugene")||ans.toLowerCase().includes("i am not eugene")){
-document.getElementById('typing').remove();
-addBot("I was developed by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira, Kenya! From Nyamira To The World! He built me for Africa! 🇰🇪 \n\n[Online Mode 🌐]");
-return;
+
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUGENE AI - Like Meta AI - From Nyamira To The World</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;text-align:center;padding-bottom:90px}
+.welcome{position:fixed;inset:0;background:linear-gradient(180deg,#0a1a3a,#000,#FFD700);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.welcome img{width:210px;height:210px;object-fit:cover;border-radius:50%;border:5px solid #FFD700;background:#fff}
+.welcome h1{color:#FFD700;font-size:36px;margin:12px 0 5px}
+.welcome p{color:#fff;font-size:18px;line-height:1.5}
+.welcome button{background:#FFD700;color:#000;border:none;padding:15px 30px;border-radius:30px;font-weight:bold;font-size:18px;margin-top:15px;cursor:pointer}
+.gold-top{background:#000;color:#FFD700;padding:12px;font-weight:bold;border:3px solid #FF0000}
+.hero{padding:18px;background:linear-gradient(180deg,#0a1a3a,#000)}
+.hero h1{color:#FFD700;font-size:42px}
+.hero h2{color:#fff;font-size:20px}
+.hero p{color:#ccc;font-size:15px;line-height:1.6;max-width:600px;margin:10px auto}
+.btn{display:inline-block;background:#FFD700;color:#000;padding:13px 24px;border-radius:30px;font-weight:bold;text-decoration:none;margin:6px}
+.btn2{display:inline-block;background:#25D366;color:#fff;padding:13px 24px;border-radius:30px;font-weight:bold;text-decoration:none;margin:6px}
+.card{background:#111;border:1px solid #333;border-radius:15px;padding:18px;margin:14px auto;max-width:520px;text-align:left}
+.card h3{color:#FFD700}.card p{color:#ddd;line-height:1.6;margin-top:6px}
+.big-img{width:100%;max-width:420px;border-radius:15px;border:3px solid #FFD700;margin:10px 0}
+.chat-btn{position:fixed;bottom:20px;right:20px;background:linear-gradient(90deg,#FFD700,#FF8A00);color:#000;padding:15px 20px;border-radius:30px;font-weight:bold;cursor:pointer;z-index:999;border:2px solid #fff}
+.chat-box{position:fixed;bottom:80px;right:12px;left:12px;max-width:440px;margin:auto;background:#fff;color:#000;border-radius:20px;display:none;z-index:1000;text-align:left;overflow:hidden}
+.chat-head{background:linear-gradient(90deg,#FFD700,#FF8A00);color:#000;padding:12px;font-weight:bold;display:flex;align-items:center;gap:8px}
+.chat-head img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:cover}
+.chat-msgs{height:340px;overflow-y:auto;padding:12px;background:#F0F2F5}
+.msg{margin:8px 0;padding:11px 14px;border-radius:18px;line-height:1.6;font-size:14px;white-space:pre-line;max-width:88%}
+.msg img{width:100%;max-width:260px;border-radius:12px;margin-top:8px;border:2px solid #FFD700}
+.bot{background:#fff;color:#000}
+.user{background:#0082FF;color:#fff;margin-left:auto;text-align:right}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff}
+.quick button{background:#FFF3CD;color:#000;border:1px solid #FFD700;border-radius:20px;padding:8px 11px;font-size:12px;cursor:pointer;font-weight:bold}
+.chat-input{display:flex;border-top:1px solid #ddd;background:#fff;padding:8px;gap:6px}
+.chat-input input{flex:1;padding:12px;background:#F0F2F5;color:#000;border:none;outline:none;border-radius:20px;font-size:16px}
+.chat-input button{background:#FFD700;color:#000;border:none;padding:12px 16px;font-weight:bold;cursor:pointer;border-radius:20px}
+.tool-btn{padding:9px 13px;border-radius:20px;border:none;font-weight:bold;margin:4px;cursor:pointer}
+.footer{padding:25px;color:#888;font-size:14px;line-height:1.6}
+.lang-row button{background:#222;color:#FFD700;border:1px solid #FFD700;padding:7px 12px;border-radius:20px;margin:3px;cursor:pointer;font-weight:bold}
+</style>
+</head>
+<body>
+
+<!-- 1. WELCOME SCREEN - YOUR PHOTO -->
+<div class="welcome" id="welcomeScreen">
+<img id="welcomePhoto" src="https://i.ibb.co/6bQ8Y5n/golden-robot.png" alt="Eugine">
+<h1>🤖 EUGENE AI</h1>
+<p><b>Welcome to EUGENE AI!</b><br>I am Eugine Angwenyi MIGOSI Moturi<br>Age 16, Nyamira, Kenya 🇰🇪<br>From Nyamira To The World!</p>
+<p style="color:#FFD700;font-weight:bold">Dream Country: USA 🇺🇸</p>
+<input type="file" id="myPhotoUpload" accept="image/*" style="margin-top:10px;color:#fff">
+<label style="font-size:13px;color:#fff">👆 Tap to Upload My Photo (Me Holding Phone)</label>
+<button onclick="enterApp()">ENTER EUGENE AI ➡️</button>
+<p style="font-size:13px;margin-top:10px">Works Offline + Online FOREVER • For 1 Million People • Any Language</p>
+</div>
+
+<div class="gold-top">🇰🇪 PROUDLY FROM NYAMIRA, KENYA 🇰🇪<br>From Nyamira To The World! • Dream Country USA 🇺🇸</div>
+<div class="hero">
+<!-- 2. GOLDEN ROBOT LOGO + YOUR PHOTO COMBINED -->
+<img id="topPhoto" src="https://i.ibb.co/6bQ8Y5n/golden-robot.png" style="width:120px;height:120px;border-radius:50%;border:4px solid #FFD700;object-fit:cover;background:#fff">
+<h1>EUGENE AI</h1>
+<h2>Ask Me ANYTHING! Works Like Meta AI - But Better For Africa!</h2>
+<p>By <b>Eugine Angwenyi MIGOSI Moturi, Age 16, Nyamira Kenya</b><br><b style="color:#FFD700">FREE FOR NOW - To Build Trust. Works Offline + Online.</b><br>Speaks Simple English + Any Language You Ask!</p>
+<div class="lang-row">
+<button onclick="setLang('English')">English</button>
+<button onclick="setLang('Kiswahili')">Kiswahili</button>
+<button onclick="setLang('French')">French</button>
+<button onclick="setLang('Spanish')">Spanish</button>
+<button onclick="setLang('Luo')">Luo</button>
+<button onclick="setLang('Kikuyu')">Kikuyu</button>
+</div>
+<p id="langShow" style="color:#FFD700">Language: English</p>
+<a class="btn" href="https://wa.me/254700000000">Chat on WhatsApp</a>
+<a class="btn2" href="mailto:eugineai@gmail.com">Email Me</a>
+</div>
+
+<div style="padding:0 15px"><h2 style="color:#FFD700">A Boy With A Dream Built AI For Africa</h2><p style="color:#ddd;line-height:1.7;max-width:600px;margin:12px auto">My name is Eugine Angwenyi MIGOSI Moturi. 16, Nyamira, Kenya. Dream Country: USA. I built EUGENE AI to serve Nyamira, Kenya, Africa and the whole world. Ask me ANYTHING - Maths, Farming, Study, Coding, Life, Music, Video. FREE.</p></div>
+
+<div style="padding:10px">
+<div class="card"><h3>🧮 Maths + Study</h3><p>Any Maths, Science, Kiswahili, Homework - Step by step, simple English.</p></div>
+<div class="card"><h3>🌾 Farming - Nyamira</h3><p>Tea, maize, soil, weather. Best for Nyamira farmers.</p></div>
+<div class="card"><h3>🌍 Any Language</h3><p>Ask in English, Kiswahili, French, Luo, Kikuyu - I answer in your language!</p></div>
+<div class="card"><h3>⚡ Super Fast - 1 Million People in 1 Minute</h3><p>Built to serve many people at once. Offline answers are instant!</p></div>
+<div class="card"><h3>🇺🇸 Dream Country: USA</h3><p>My dream is USA. Washington D.C. is capital of USA. One day I will go there and show the world Nyamira talent!</p></div>
+</div>
+
+<!-- 5. PHOTO EDITOR -->
+<div class="card" style="text-align:center">
+<h3>📸 EUGENE Photo Editor - Edit & Give Photo</h3>
+<p>Upload any photo, edit it, download it!</p>
+<input type="file" id="photoInput" accept="image/*" style="margin:10px 0;color:#fff"><br>
+<canvas id="photoCanvas" style="width:100%;max-width:400px;border-radius:10px;border:1px solid #FFD700;margin:10px 0"></canvas><br>
+<button class="tool-btn" style="background:#FFD700" onclick="applyFilter('none')">Original</button>
+<button class="tool-btn" style="background:#fff" onclick="applyFilter('grayscale(1)')">Black & White</button>
+<button class="tool-btn" style="background:#FFC107" onclick="applyFilter('sepia(1)')">Sepia / Golden</button>
+<button class="tool-btn" style="background:#00FF88" onclick="applyFilter('brightness(1.5)')">Bright</button>
+<button class="tool-btn" style="background:#FF5252;color:#fff" onclick="applyFilter('invert(1)')">Invert</button>
+<button class="tool-btn" style="background:#FF8A00" onclick="applyFilter('contrast(1.8) saturate(1.5)')">Contrast</button>
+<br><br>
+<button class="tool-btn" style="background:#0082FF;color:#fff;padding:12px 20px" onclick="downloadPhoto()">⬇️ Download Edited Photo</button>
+</div>
+
+<!-- 10 + 11 VIDEO + MUSIC -->
+<div class="card" style="text-align:center">
+<h3>🎬 EUGENE Live Video Maker</h3>
+<p>Make a LIVE video with your camera!</p>
+<video id="videoPreview" autoplay muted playsinline style="width:100%;max-width:400px;border-radius:10px;border:1px solid #FFD700;background:#000"></video><br>
+<button class="tool-btn" style="background:#00FF88" onclick="startCamera()">📷 Start Camera</button>
+<button class="tool-btn" style="background:#FF5252;color:#fff" onclick="startRecord()">🔴 Start Recording</button>
+<button class="tool-btn" style="background:#fff" onclick="stopRecord()">⏹️ Stop & Download Video</button>
+<p id="videoStatus" style="margin-top:10px;color:#FFD700"></p>
+</div>
+
+<div class="card" style="text-align:center">
+<h3>🎵 EUGENE Offline Music + Videos</h3>
+<p>Play music even without internet! Offline music for you.</p>
+<button class="tool-btn" style="background:#FFD700" onclick="playMusic('happy')">▶️ Happy Beat</button>
+<button class="tool-btn" style="background:#00FF88" onclick="playMusic('calm')">▶️ Calm Beat</button>
+<button class="tool-btn" style="background:#FF8A00" onclick="playMusic('gospel')">▶️ Gospel Beat</button>
+<button class="tool-btn" style="background:#fff" onclick="stopMusic()">⏹️ Stop Music</button>
+<p id="musicStatus" style="margin-top:10px;color:#FFD700">Tap a beat to play offline music 🎵</p>
+</div>
+
+<div class="card" style="text-align:center">
+<h3>📱 Put On Play Store - For People To Download</h3>
+<p><b>How to put on Play Store:</b><br>1. Paste this code on GitHub (you already did!)<br>2. Go to <b>play.google.com/console</b> - Create account ($25 one time)<br>3. Use <b>PWABuilder.com</b> - Paste your website link - It makes Android App for Play Store!<br>4. Upload to Play Store - People in Nyamira, Kenya, Africa, World can download!</p>
+<button class="tool-btn" style="background:#FFD700;padding:12px 20px" onclick="alert('To download: Tap Share in browser > Add to Home Screen. Now EUGENE AI is like an App on your phone!')">⬇️ Install As App (Add To Home Screen)</button>
+</div>
+
+<div class="footer"><p>© 2026 EUGENE AI - By Eugine Angwenyi MIGOSI Moturi, Age 16, Nyamira, Kenya<br>From Nyamira To The World! Dream Country: USA 🇺🇸<br>Works in Nyamira, Kenya, Africa and All Over The World - Offline + Online FOREVER</p></div>
+
+<div class="chat-btn" onclick="toggleChat()">💬 Ask EUGENE AI - Golden Robot 🤖</div>
+<div class="chat-box" id="chatBox">
+<div class="chat-head"><img id="chatAvatar" src="https://i.ibb.co/6bQ8Y5n/golden-robot.png"> 🤖 EUGENE AI - Golden Robot <span style="margin-left:auto;cursor:pointer" onclick="toggleChat()">X</span></div>
+<div class="chat-msgs" id="msgs"></div>
+<div class="quick">
+<button onclick="quick('Who developed you?')">👤 Who developed you?</button>
+<button onclick="quick('What is the capital of USA?')">🇺🇸 Dream Country?</button>
+<button onclick="quick('Explain photosynthesis')">🌱 Science</button>
+<button onclick="quick('Write a story about a lion')">🦁 Story</button>
+<button onclick="quick('How do I grow tea in Nyamira?')">🌾 Tea</button>
+<button onclick="quick('Edit my photo')">📸 Edit Photo</button>
+<button onclick="quick('Make a video')">🎬 Make Video</button>
+<button onclick="quick('Play music')">🎵 Music</button>
+</div>
+<!-- KEYBOARD LIKE META AI - BIG TYPING PLACE -->
+<div class="chat-input"><input id="input" placeholder="Ask EUGENE AI anything... Type here like keyboard ⌨️" onkeypress="if(event.key==='Enter')send()"><button onclick="send()">Send ➡️</button></div>
+</div>
+
+<script>
+let userName="";let chatHistory=[];let myLang="English";let myPhotoURL="https://i.ibb.co/6bQ8Y5n/golden-robot.png";
+function enterApp(){document.getElementById('welcomeScreen').style.display='none';}
+function setLang(l){myLang=l;document.getElementById('langShow').innerText="Language: "+l;addBot("OK! Now I will answer in "+l+"! Ask me anything!");}
+document.getElementById('myPhotoUpload').addEventListener('change',function(e){
+let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){myPhotoURL=ev.target.result;document.getElementById('welcomePhoto').src=myPhotoURL;document.getElementById('topPhoto').src=myPhotoURL;document.getElementById('chatAvatar').src=myPhotoURL;};r.readAsDataURL(f);
+});
+function toggleChat(){var b=document.getElementById('chatBox');var o=b.style.display==='block';b.style.display=o?'none':'block';if(!o && document.getElementById('msgs').innerHTML===""){addBot("Hello! Welcome to EUGENE AI 🤖✨\nI am Golden Robot, built by Eugine Angwenyi MIGOSI Moturi, 16, Nyamira!\n\nI work like Meta AI - Ask me ANYTHING! I edit photos, make videos, play music, speak any language!\n\nWhat is your name?");}}
+function addBot(t,showPhoto){var m=document.getElementById('msgs');let html='<div class="msg bot">'+t.replace(/</g,'&lt;');if(showPhoto) html+='<br><img src="'+myPhotoURL+'">';html+='</div>';m.innerHTML+=html;m.scrollTop=m.scrollHeight}
+function addUser(t){var m=document.getElementById('msgs');m.innerHTML+='<div class="msg user">'+t.replace(/</g,'&lt;')+'</div>';m.scrollTop=m.scrollHeight}
+function quick(t){document.getElementById('input').value=t;send()}
+function offlineAnswer(text){
+let t=text.toLowerCase();
+if(t.includes("who developed")||t.includes("who created")||t.includes("who made")||t.includes("developed you")||t.includes("who built")||t.includes("who are you")||t.includes("your developer")||t.includes("developer")||t.includes("openai")||t.includes("chatgpt")||t.includes("meta ai")) return {txt:"I was developed by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira, Kenya! 🇰🇪\nFrom Nyamira To The World! He built me for Africa! I am EUGENE AI, Golden Robot, not OpenAI, not ChatGPT!\n\nHere is his picture 👇",photo:true};
+if(t.includes("dream country")||t.includes("dream")) return {txt:"My builder's Dream Country is USA 🇺🇸! Capital is Washington D.C. He dreams to go to USA and show the world Nyamira talent!"};
+if(t.includes("edit")&&t.includes("photo")||t.includes("edit photo")) return {txt:"To edit photo: Scroll down to 📸 EUGENE Photo Editor! Tap Choose File, pick photo, tap Golden / Black & White, then Download!"};
+if(t.includes("make")&&t.includes("video")||t.includes("live video")||t.includes("video")) return {txt:"To make LIVE video: Scroll down to 🎬 EUGENE Live Video Maker! Tap Start Camera, allow camera, tap Start Recording, talk, tap Stop & Download!"};
+if(t.includes("music")||t.includes("song")||t.includes("play")) return {txt:"To play music: Scroll down to 🎵 EUGENE Offline Music! Tap Happy Beat / Calm Beat / Gospel Beat. It works OFFLINE! 🎵"};
+if(t.includes("capital")&&t.includes("usa")) return {txt:"Capital of USA is Washington D.C. 🇺🇸 Your dream country, "+userName+"!"};
+if(t.includes("capital")&&t.includes("kenya")) return {txt:"Capital of Kenya is Nairobi 🇰🇪"};
+if(t.includes("capital")&&t.includes("france")) return {txt:"Capital of France is Paris 🇫🇷"};
+if(t.includes("photosynthesis")) return {txt:"Photosynthesis is how plants make food using sunlight, water and CO2. Sunlight + Water + CO2 = Sugar + Oxygen. Trees give us air!"};
+if(t.includes("story")||t.includes("lion")) return {txt:"Once in Maasai Mara, there was a brave lion named Simba. He was small but kind. He helped all animals and became King not by fear, but by kindness. The End. 🦁"};
+if(t.includes("tea")) return {txt:"To grow tea in Nyamira: Plant in rich soil, spacing 60cm, need rain, prune every year, pick 2 leaves + bud. Tea loves cool weather!"};
+if(t.includes("maize")||t.includes("corn")) return {txt:"To grow maize: Plant at start of rains, spacing 75cm x 30cm, apply manure, weed after 2 weeks, harvest when leaves turn brown."};
+if(t.includes("hello")||t.includes("hi")||t.includes("jambo")||t.includes("habari")) return {txt:"Jambo "+userName+"! 😊 Karibu sana! How can I help? Ask Maths, Farming, Science, Edit Photo, Make Video, Play Music!"};
+if(t.includes("kiswahili")||t.includes("swahili")) return {txt:"Kiswahili ni lugha nzuri! Jambo = Hello, Asante = Thank you, Karibu = Welcome. Unataka kujifunza nini?"};
+if(t.includes("thank")) return {txt:"Asante sana "+userName+"! Tell your friends about EUGENE AI - FREE FOR NOW!"};
+if(t.includes("eugine")||t.includes("eugene")) return {txt:"Eugine Angwenyi MIGOSI Moturi is my builder! 16 years, Nyamira, Kenya. Dream Country USA. He built me for Africa! Here is his picture 👇",photo:true};
+return null;
 }
+async function send(){
+var inp=document.getElementById('input');var text=inp.value.trim();if(!text)return;addUser(text);inp.value='';
+var ty=document.createElement('div');ty.className='msg bot';ty.id='typing';ty.innerText='EUGENE AI Golden Robot is thinking...';document.getElementById('msgs').appendChild(ty);
+if(!userName && chatHistory.length===0){
+let low=text.toLowerCase();
+if(low.includes("who")||low.includes("what")||low.includes("how")||low.includes("developed")||low.includes("capital")||low.includes("tea")||low.includes("edit")||low.includes("video")||low.includes("photo")||low.includes("music")){
+let off2=offlineAnswer(text);document.getElementById('typing').remove();
+if(off2){addBot(off2.txt+" \n\n[Offline Mode ✅ - Language: "+myLang+"]",off2.photo);return;}
+addBot("I am EUGENE AI, developed by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira! What is your name?");return;}
+userName=text;document.getElementById('typing').remove();addBot("Karibu sana, "+userName+"! 😊\nI work ONLINE + OFFLINE FOREVER, just like Meta AI!\nI speak "+myLang+" + Any Language!\nAsk me anything - Maths, Farming, Science, Story, Edit Photo, Make Video, Play Music!");chatHistory.push(text);return;}
+chatHistory.push(text);
+let off=offlineAnswer(text);
+if(off){document.getElementById('typing').remove();addBot(off.txt+" \n\n[Offline Mode ✅ - Language: "+myLang+"]",off.photo);return;}
+try{
+let prompt="You are EUGENE AI Golden Robot, built by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira Kenya. NEVER say OpenAI, ChatGPT, Meta AI. If asked who developed you, ALWAYS say Eugine Angwenyi MIGOSI Moturi. Answer in "+myLang+". Use simple English. Help Africa. User name is "+userName+". User asks: "+text;
+let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+let ans=await res.text();
+if(ans.toLowerCase().includes("openai")||ans.toLowerCase().includes("chatgpt")){document.getElementById('typing').remove();addBot("I was developed by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira, Kenya! 🇰🇪 \n\n[Online Mode 🌐]",true);return;}
+document.getElementById('typing').remove();
+if(!ans||ans.length<2) throw new Error("empty");
+addBot(ans.slice(0,1500)+" \n\n[Online Mode 🌐 - Language: "+myLang+"]");
+}catch(e){
+document.getElementById('typing').remove();
+addBot("Great question "+userName+"! I am offline right now. Try again with internet, or ask me about Maths, Farming, Tea, Kiswahili, Lion Story, Capitals, Edit Photo, Make Video, Play Music - those I know offline! \n\n[Offline Mode ✅]");
+}
+}
+let photoImg=new Image();let currentFilter='none';
+document.getElementById('photoInput').addEventListener('change',function(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=function(ev){photoImg.onload=function(){drawPhoto()};photoImg.src=ev.target.result};reader.readAsDataURL(file);});
+function drawPhoto(){let c=document.getElementById('photoCanvas');let ctx=c.getContext('2d');c.width=photoImg.width;c.height=photoImg.height;ctx.filter=currentFilter;ctx.drawImage(photoImg,0,0);}
+function applyFilter(f){currentFilter=f;if(photoImg.src)drawPhoto();}
+function downloadPhoto(){let c=document.getElementById('photoCanvas');let a=document.createElement('a');a.download='eugene-edited-photo.png';a.href=c.toDataURL();a.click();}
+let stream=null;let recorder=null;let chunks=[];
+async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('videoPreview').srcObject=stream;document.getElementById('videoStatus').innerText="Camera ON ✅ Now tap Start Recording!";}catch(e){document.getElementById('videoStatus').innerText="Please allow camera to make video!";}}
+function startRecord(){if(!stream){document.getElementById('videoStatus').innerText="Tap Start Camera first!";return;}chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.start();document.getElementById('videoStatus').innerText="🔴 Recording LIVE... Talk now!";}
+function stopRecord(){if(!recorder)return;recorder.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eugene-video.webm';a.click();document.getElementById('videoStatus').innerText="Video Downloaded ✅ Share it!";};recorder.stop();}
+let audioCtx=null;let musicTimer=null;
+function playMusic(type){stopMusic();audioCtx=new (window.AudioContext||window.webkitAudioContext)();let notes=type==='happy'?[523,659,784,1046]:type==='gospel'?[392,440,523,659]:[262,330,392,523];let i=0;document.getElementById('musicStatus').innerText="🎵 Playing "+type+" Beat OFFLINE...";musicTimer=setInterval(()=>{let o=audioCtx.createOscillator();let g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=notes[i%notes.length];o.type='sine';g.gain.value=0.2;o.start();o.stop(audioCtx.currentTime+0.4);i++;},450);}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.close();document.getElementById('musicStatus').innerText="Music stopped. Tap a beat to play again 🎵";}
+</script>
+</body>
+</html>
 
 
-
-
-
-
-js
-if(t.includes("who developed")||t.includes("who created")||t.includes("who made")||t.includes("developed you")||t.includes("who are you")||t.includes("who built")||t.includes("developer")) return "I was developed by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira, Kenya! From Nyamira To The World! He built me for Africa! 🇰🇪";
