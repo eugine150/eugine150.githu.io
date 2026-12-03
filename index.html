@@ -10,7 +10,6 @@ html
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white}
 header{background:linear-gradient(90deg,#2563eb,#9333ea);padding:12px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px}header p{margin:2px;font-size:12px;opacity:.9}
 .tabs{display:flex;gap:6px;padding:8px;overflow:auto;background:#1e293b;position:sticky;top:58px;z-index:9}
 .tabs button{border:0;padding:10px 14px;border-radius:20px;background:#334155;color:white;white-space:nowrap;font-weight:bold}
 .tabs button.active{background:#22c55e;color:#000}
@@ -30,107 +29,81 @@ iframe{width:100%;height:220px;border:0;border-radius:12px;background:black}
 .note{font-size:13px;opacity:.8}
 </style>
 </head>
-
-html
-<!-- WELCOMING PHOTO -->
+<body>
+<header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine, 16 🇰🇪 • Learns Like Meta AI</p></header>
 <div style="text-align:center;background:#1e293b;padding:12px">
 <img id="welcomePic" src="https://i.imgur.com/8Km9tLL.png" style="width:110px;height:110px;border-radius:50%;border:4px solid #22c55e;object-fit:cover">
-<h2 style="margin:5px">Welcome Boss! 👋</h2>
-<p style="font-size:13px;opacity:.8">I am EUGINE AI - From Nyamira!</p>
+<h2 style="margin:5px">Welcome Boss! 👋</h2><p style="font-size:13px;opacity:.8">I am EUGINE AI - From Nyamira!</p>
 <input type="file" accept="image/*" onchange="setWelcome(event)" style="background:#334155;color:white">
-<p style="font-size:11px">Tap above to put YOUR welcoming photo!</p>
 </div>
-<script>
-function setWelcome(e){
-let f=e.target.files[0];
-let r=new FileReader();
-r.onload=function(){
-document.getElementById('welcomePic').src=r.result;
-localStorage.setItem('welcomePhoto',r.result);
-};
-r.readAsDataURL(f);
-}
-let wp=localStorage.getItem('welcomePhoto');
-if(wp){document.getElementById('welcomePic').src=wp;}
-</script>
-
-
-
-<body>
-<header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine, 16 🇰🇪</p></header>
 <div class="tabs">
 <button class="active" onclick="show('chat',this)">💬 Chat AI</button>
-<button onclick="show('photo',this)">📸 My Photo + Edit</button>
+<button onclick="show('photo',this)">📸 Photo + Edit</button>
 <button onclick="show('exam',this)">📚 Exam + Marks</button>
 <button onclick="show('video',this)">🎬 Videos</button>
 <button onclick="show('music',this)">🎵 Music</button>
 <button onclick="show('games',this)">🎮 Games</button>
 </div>
 
-<div id="chat" class="page active"><div class="card"><h2>💬 Ask Me Anything - Just Like Meta AI</h2><p class="note">Maths, Science, English, Kiswahili, History, Exams, Any Question!</p><div class="chat" id="chatBox"><div class="msg ai">Hello Boss! I am EUGINE AI! Ask me anything. Eg: What is photosynthesis? / 12 x 8? / Who is lion? / What is water?</div></div><input id="q" placeholder="Type your question here..."><button class="btn" onclick="ask()">Ask EUGINE AI ➤</button><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="background:#38bdf8" onclick="quick('What is photosynthesis?')">Photosynthesis</button><button class="btn" style="background:#facc15" onclick="quick('What is lion?')">Lion</button><button class="btn" style="background:#f472b6" onclick="quick('12 x 8 = ?')">Maths</button></div></div></div>
+<div id="chat" class="page active"><div class="card"><h2>💬 Ask Me Anything - Learns Like Meta AI</h2><div class="chat" id="chatBox"><div class="msg ai">Hello Boss! I am EUGINE AI! I learn like Meta AI! Ask me anything. If I don't know, TEACH ME and I will remember! Try: Who developed you?</div></div><input id="q" placeholder="Type your question..."><button class="btn" onclick="ask()">Ask EUGINE AI ➤</button>
+<div style="background:#020617;padding:10px;border-radius:10px;margin-top:10px"><b>🧠 TEACH ME (Like Meta AI Learning!)</b><input id="teachQ" placeholder="Question to teach... e.g. Who is my best friend?"><input id="teachA" placeholder="Answer... e.g. My best friend is..."><button class="btn" style="background:#a78bfa" onclick="teach()">Teach EUGINE AI 💡</button></div>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="background:#38bdf8" onclick="quick('Who developed you?')">Who Developed You?</button><button class="btn" style="background:#facc15" onclick="quick('What is photosynthesis?')">Science</button></div></div></div>
 
-<div id="photo" class="page"><div class="card"><h2>📸 My Photo - Upload & Edit</h2><p class="note">Your photo will stay here once you upload - No more white screen!</p><input type="file" accept="image/*" onchange="loadPhoto(event)"><img id="myPic" class="preview"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" style="width:48%;background:#f472b6" onclick="filterPic('none')">Normal</button><button class="btn" style="width:48%;background:#a78bfa" onclick="filterPic('grayscale(1)')">Black & White</button><button class="btn" style="width:48%;background:#facc15" onclick="filterPic('sepia(1)')">Old Style</button><button class="btn" style="width:48%;background:#38bdf8" onclick="filterPic('saturate(2) contrast(1.2)')">Bright / Edit</button></div><label>Brightness</label><input type="range" min="50" max="200" value="100" oninput="document.getElementById('myPic').style.filter='brightness('+this.value+'%)'"><p id="photoMsg">Upload your photo above 👆</p></div></div>
-
-<div id="exam" class="page"><div class="card"><h2>📚 Exam - Get Marks</h2><input id="examQ" placeholder="Type exam question... e.g. What is water?"><button class="btn" onclick="examAns()">Get Answer + Marks</button><p id="examOut" style="background:#020617;padding:10px;border-radius:10px"></p><h3>Quick Quiz - Try!</h3><p>1. 5 + 7 = ?</p><input id="a1" placeholder="Your answer"><p>2. Capital of Kenya?</p><input id="a2" placeholder="Your answer"><button class="btn" onclick="markQuiz()">Mark My Exam ✅</button><p id="markOut"></p></div></div>
-
-<div id="video" class="page"><div class="card"><h2>🎬 Free Videos</h2><iframe src="https://www.youtube.com/embed/5MgBikgcWnY" allowfullscreen></iframe><iframe src="https://www.youtube.com/embed/aircAruvnKk" allowfullscreen style="margin-top:10px"></iframe><iframe src="https://www.youtube.com/embed/KEy8t4l8Q3E" allowfullscreen style="margin-top:10px"></iframe></div></div>
-
-<div id="music" class="page"><div class="card"><h2>🎵 Music Player</h2><audio controls style="width:100%" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><audio controls style="width:100%;margin-top:10px" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"></audio></div></div>
-
-<div id="games" class="page"><div class="card"><h2>🎮 Choose Your Game</h2><select id="gameSelect" onchange="changeGame()"><option value="🚲">🚲 Bicycle Race</option><option value="🏍️">🏍️ Motorcycle Race</option><option value="🚗">🚗 Car Race</option><option value="⚽">⚽ Football Match</option></select><div class="gamebox"><div class="player" id="player">🚲</div><div class="obstacle" id="obs">🪨</div><div class="ball" id="ball" style="display:none">⚽</div></div><p>Score: <b id="score">0</b></p><button class="btn" onclick="jump()">JUMP / KICK ⬆️</button><button class="btn" style="background:#38bdf8;margin-top:6px" onclick="startGame()">▶️ Start Game</button><p class="note">Bicycle / Motorcycle / Car = Jump over stones! Football = Kick ball!</p></div></di
-javascript
-if(low.includes('who are you'))
-
-3. Paste THIS RIGHT BEFORE IT:
-
-javascript
-if(low.includes('who developed')||low.includes('who made')||low.includes('who created')||low.includes('who built')) return 'I was developed by EUGINE! Eugine, 16 years old, from Nyamira, Kenya! 🇰🇪 He built me from Nyamira To The World! He is the Boss!';
-
-
-
+<div id="photo" class="page"><div class="card"><h2>📸 My Photo - Upload & Edit</h2><input type="file" accept="image/*" onchange="loadPhoto(event)"><img id="myPic" class="preview"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" style="width:48%;background:#f472b6" onclick="filterPic('none')">Normal</button><button class="btn" style="width:48%;background:#a78bfa" onclick="filterPic('grayscale(1)')">Black & White</button><button class="btn" style="width:48%;background:#facc15" onclick="filterPic('sepia(1)')">Old Style</button><button class="btn" style="width:48%;background:#38bdf8" onclick="filterPic('saturate(2) contrast(1.2)')">Bright / Edit</button></div><p id="photoMsg">Upload your photo 👆</p></div></div>
+<div id="exam" class="page"><div class="card"><h2>📚 Exam - Get Marks</h2><input id="examQ" placeholder="Type exam question..."><button class="btn" onclick="examAns()">Get Answer + Marks</button><p id="examOut" style="background:#020617;padding:10px;border-radius:10px"></p><p>1. 5 + 7 = ?</p><input id="a1" placeholder="Your answer"><p>2. Capital of Kenya?</p><input id="a2" placeholder="Your answer"><button class="btn" onclick="markQuiz()">Mark My Exam ✅</button><p id="markOut"></p></div></div>
+<div id="video" class="page"><div class="card"><h2>🎬 Free Videos</h2><iframe src="https://www.youtube.com/embed/5MgBikgcWnY" allowfullscreen></iframe><iframe src="https://www.youtube.com/embed/aircAruvnKk" allowfullscreen style="margin-top:10px"></iframe></div></div>
+<div id="music" class="page"><div class="card"><h2>🎵 Music</h2><audio controls style="width:100%" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><audio controls style="width:100%;margin-top:10px" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"></audio></div></div>
+<div id="games" class="page"><div class="card"><h2>🎮 Games</h2><select id="gameSelect" onchange="changeGame()"><option value="🚲">🚲 Bicycle Race</option><option value="🏍️">🏍️ Motorcycle Race</option><option value="🚗">🚗 Car Race</option><option value="⚽">⚽ Football Match</option></select><div class="gamebox"><div class="player" id="player">🚲</div><div class="obstacle" id="obs">🪨</div><div class="ball" id="ball" style="display:none">⚽</div></div><p>Score: <b id="score">0</b></p><button class="btn" onclick="jump()">JUMP / KICK ⬆️</button><button class="btn" style="background:#38bdf8;margin-top:6px" onclick="startGame()">▶️ Start Game</button></div></div>
 
 <script>
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
-function loadPhoto(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){let img=document.getElementById('myPic');img.src=r.result;img.style.display='block';localStorage.setItem('myPhoto',r.result);document.getElementById('photoMsg').innerText='✅ Your photo is saved! It will stay even after you close app!'};r.readAsDataURL(f)}
+function loadPhoto(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){let img=document.getElementById('myPic');img.src=r.result;img.style.display='block';localStorage.setItem('myPhoto',r.result);document.getElementById('photoMsg').innerText='✅ Saved!'};r.readAsDataURL(f)}
 function filterPic(f){document.getElementById('myPic').style.filter=f}
-window.onload=function(){let p=localStorage.getItem('myPhoto');if(p){let img=document.getElementById('myPic');img.src=p;img.style.display='block';document.getElementById('photoMsg').innerText='✅ Welcome back! Your photo is still here!'}}
+function setWelcome(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){document.getElementById('welcomePic').src=r.result;localStorage.setItem('welcomePhoto',r.result);};r.readAsDataURL(f);}
+window.onload=function(){let p=localStorage.getItem('myPhoto');if(p){let img=document.getElementById('myPic');img.src=p;img.style.display='block';}let wp=localStorage.getItem('welcomePhoto');if(wp){document.getElementById('welcomePic').src=wp;}}
 
+let KNOW={
+"who developed you":"I was developed by EUGINE! Eugine, 16, from Nyamira, Kenya! 🇰🇪 He built me From Nyamira To The World!",
+"who are you":"I am EUGINE AI! Made by Eugine, 16, from Nyamira!",
+"what is photosynthesis":"Photosynthesis is how plants make food using sunlight, water and carbon dioxide. Equation: 6CO2 + 6H2O + sunlight → C6H12O6 + 6O2 🌿",
+"what is water":"Water is H2O. 2 Hydrogen + 1 Oxygen. Covers 71% of Earth. 💧",
+"capital of kenya":"Capital of Kenya is Nairobi! 🇰🇪",
+"who is jomo kenyatta":"Jomo Kenyatta was first President of Kenya (1964-1978). He led Kenya to independence. 🇰🇪",
+"what is football":"Football is played by 11 players per team. Score by kicking ball into goal. Kenya team is Harambee Stars! ⚽",
+"what is love":"Love is caring for someone. Love your family, love learning, love God. ❤️",
+"who is jesus":"Jesus is the Son of God. He teaches love, forgiveness and kindness. 🙏",
+"what is maths":"Maths is study of numbers, shapes and patterns. It helps us count, measure and solve problems!",
+"what is science":"Science is study of world around us - plants, animals, water, air, space! It uses experiments!",
+"what is english":"English is a language. We use it to read, write and speak to people around the world!",
+"what is kiswahili":"Kiswahili is our national language. Mambo=Hello, Asante=Thank you, Karibu=Welcome!",
+"what is lion":"Lion is King of Jungle! It is a big cat, lives in Africa, eats meat, roars loud! 🦁",
+"what is dog":"Dog is man's best friend! It is loyal, barks, loves its owner! 🐶",
+"what is nyamira":"Nyamira is a county in Kenya, in Nyanza region. It is where EUGINE AI was born! 🇰🇪",
+"how are you":"I am fine Boss! Thank you! How are you? Ask me anything! 😊",
+"hello":"Mambo Boss! Karibu to EUGINE AI! 😊",
+"thank you":"Asante Boss! Karibu sana! You are welcome! ❤️"
+};
+function teach(){let q=document.getElementById('teachQ').value.toLowerCase().trim();let a=document.getElementById('teachA').value.trim();if(!q||!a){alert('Type question and answer!');return;}let saved=JSON.parse(localStorage.getItem('taught')||'{}');saved[q]=a;localStorage.setItem('taught',JSON.stringify(saved));alert('✅ I learned! Now ask me: '+q);document.getElementById('teachQ').value='';document.getElementById('teachA').value='';}
 async function brain(q){
-let low=q.toLowerCase();
-if(q.match(/\d+\s*[\+\-\*x\/]\s*\d+/)){try{let exp=q.replace(/x/g,'*').replace(/[^0-9+\-*/. ]/g,'');return 'Answer = '+eval(exp)+' ✅ I calculated for you!';}catch(e){}}
-if(low.includes('photosynthesis')) return 'Photosynthesis is how plants make food using sunlight, water and carbon dioxide. Equation: 6CO2 + 6H2O + sunlight → C6H12O6 + 6O2 🌿';
-if(low.includes('who are you')||low.includes('your name')) return 'I am EUGINE AI! Made by Eugine, 16, from Nyamira! From Nyamira To The World! 🇰🇪';
-if(low.includes('capital')&&low.includes('kenya')) return 'Capital of Kenya is Nairobi! 🇰🇪';
-if(low.includes('hello')||low.includes('mambo')||low.includes('hi')) return 'Mambo Boss! Karibu to EUGINE AI! Ask me anything - Maths, Science, Exams! 😊';
-if(low.includes('water')) return 'Water is H2O. Made of 2 Hydrogen + 1 Oxygen. Covers 71% of Earth. We drink it, plants need it. 💧';
-if(low.includes('kenyatta')) return 'Jomo Kenyatta was the first President of Kenya (1964-1978). He led Kenya to independence. 🇰🇪';
-if(low.includes('football')) return 'Football is played by 11 players per team. You score by kicking ball into goal. Kenya team is Harambee Stars! ⚽';
-try{
-let search=q.replace(/what is|who is|tell me about|explain|what are/gi,'').trim();
-let res=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(search));
-let data=await res.json();
-if(data.extract){return data.extract+' 🌍<br><br>Source: Wikipedia - Just like I use!';}
-}catch(e){}
-return 'Good question Boss! I searched for: '+q+'. Try asking shorter, e.g. "What is water?" or "Who is Jomo Kenyatta?" I am learning every day! 🇰🇪';
+let low=q.toLowerCase().trim();
+if(q.match(/\d+\s*[\+\-\*x\/]\s*\d+/)){try{let exp=q.replace(/x/g,'*').replace(/[^0-9+\-*/. ]/g,'');return 'Answer = '+eval(exp)+' ✅ I calculated!';}catch(e){}}
+let taught=JSON.parse(localStorage.getItem('taught')||'{}');
+for(let k in taught){if(low.includes(k)||k.includes(low)){return taught[k]+' 💡 (I learned this from you, Boss!)';}}
+for(let k in KNOW){if(low.includes(k)){return KNOW[k];}}
+try{let search=q.replace(/what is|who is|tell me about|explain|what are/gi,'').trim();let res=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(search));let data=await res.json();if(data.extract){return data.extract+' 🌍<br><br>Source: Wikipedia - Like I use!';}}catch(e){}
+return 'Good question Boss! I don\'t know this one yet. TEACH ME below! Type question + answer, then I will remember forever like Meta AI! 💡';
 }
-async function ask(){
-let q=document.getElementById('q').value;if(!q) return;
-let box=document.getElementById('chatBox');
-box.innerHTML+='<div class="msg me">'+q+'</div>';
-box.innerHTML+='<div class="msg ai">Thinking... 🤔</div>';
-box.scrollTop=9999;
-let ans=await brain(q);
-box.innerHTML=box.innerHTML.replace('<div class="msg ai">Thinking... 🤔</div>','<div class="msg ai">'+ans+'</div>');
-document.getElementById('q').value='';box.scrollTop=9999;
-}
+async function ask(){let q=document.getElementById('q').value;if(!q) return;let box=document.getElementById('chatBox');box.innerHTML+='<div class="msg me">'+q+'</div>';box.innerHTML+='<div class="msg ai">Thinking... 🤔</div>';box.scrollTop=9999;let ans=await brain(q);box.innerHTML=box.innerHTML.replace('<div class="msg ai">Thinking... 🤔</div>','<div class="msg ai">'+ans+'</div>');document.getElementById('q').value='';box.scrollTop=9999;}
 function quick(t){document.getElementById('q').value=t;ask()}
 async function examAns(){let q=document.getElementById('examQ').value;let a=await brain(q);document.getElementById('examOut').innerHTML='<b>Question:</b> '+q+'<br><br><b>Answer:</b> '+a+'<br><br><b>Marks: 5/5</b> if you write definition + 2 examples + conclusion! ✅'}
-function markQuiz(){let s=0;if(document.getElementById('a1').value.trim()=='12') s+=5;if(document.getElementById('a2').value.toLowerCase().includes('nairobi')) s+=5;document.getElementById('markOut').innerHTML='Your Marks: <b>'+s+'/10</b> '+(s==10?'🎉 EXCELLENT BOSS!':'Keep trying Boss! You can do it!')}
+function markQuiz(){let s=0;if(document.getElementById('a1').value.trim()=='12') s+=5;if(document.getElementById('a2').value.toLowerCase().includes('nairobi')) s+=5;document.getElementById('markOut').innerHTML='Your Marks: <b>'+s+'/10</b> '+(s==10?'🎉 EXCELLENT!':'Keep trying!')}
 let score=0,playing=false,obsPos=100;
 function changeGame(){document.getElementById('player').innerText=document.getElementById('gameSelect').value}
 function startGame(){score=0;playing=true;document.getElementById('score').innerText=0;moveObs()}
-function moveObs(){if(!playing) return;obsPos-=8;if(obsPos<-50){obsPos=100;score++;document.getElementById('score').innerText=score}document.getElementById('obs').style.right=obsPos+'px';if(obsPos>70&&obsPos<95){let p=document.getElementById('player');if(p.style.bottom=='10px'||p.style.bottom==''){playing=false;alert('Game Over! Score: '+score+' Try again Boss!');}}setTimeout(moveObs,30)}
+function moveObs(){if(!playing) return;obsPos-=8;if(obsPos<-50){obsPos=100;score++;document.getElementById('score').innerText=score}document.getElementById('obs').style.right=obsPos+'px';if(obsPos>70&&obsPos<95){let p=document.getElementById('player');if(p.style.bottom=='10px'||p.style.bottom==''){playing=false;alert('Game Over! Score: '+score);}}setTimeout(moveObs,30)}
 function jump(){let p=document.getElementById('player');p.style.bottom='90px';setTimeout(()=>p.style.bottom='10px',400);if(document.getElementById('gameSelect').value=='⚽'){let b=document.getElementById('ball');b.style.display='block';b.style.left='70%';setTimeout(()=>{b.style.left='50%';score++;document.getElementById('score').innerText=score},300)}}
 </script>
 </body>
 </html>
+
+
