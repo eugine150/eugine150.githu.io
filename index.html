@@ -77,7 +77,17 @@ if(wp){document.getElementById('welcomePic').src=wp;}
 
 <div id="music" class="page"><div class="card"><h2>🎵 Music Player</h2><audio controls style="width:100%" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio><audio controls style="width:100%;margin-top:10px" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"></audio></div></div>
 
-<div id="games" class="page"><div class="card"><h2>🎮 Choose Your Game</h2><select id="gameSelect" onchange="changeGame()"><option value="🚲">🚲 Bicycle Race</option><option value="🏍️">🏍️ Motorcycle Race</option><option value="🚗">🚗 Car Race</option><option value="⚽">⚽ Football Match</option></select><div class="gamebox"><div class="player" id="player">🚲</div><div class="obstacle" id="obs">🪨</div><div class="ball" id="ball" style="display:none">⚽</div></div><p>Score: <b id="score">0</b></p><button class="btn" onclick="jump()">JUMP / KICK ⬆️</button><button class="btn" style="background:#38bdf8;margin-top:6px" onclick="startGame()">▶️ Start Game</button><p class="note">Bicycle / Motorcycle / Car = Jump over stones! Football = Kick ball!</p></div></div>
+<div id="games" class="page"><div class="card"><h2>🎮 Choose Your Game</h2><select id="gameSelect" onchange="changeGame()"><option value="🚲">🚲 Bicycle Race</option><option value="🏍️">🏍️ Motorcycle Race</option><option value="🚗">🚗 Car Race</option><option value="⚽">⚽ Football Match</option></select><div class="gamebox"><div class="player" id="player">🚲</div><div class="obstacle" id="obs">🪨</div><div class="ball" id="ball" style="display:none">⚽</div></div><p>Score: <b id="score">0</b></p><button class="btn" onclick="jump()">JUMP / KICK ⬆️</button><button class="btn" style="background:#38bdf8;margin-top:6px" onclick="startGame()">▶️ Start Game</button><p class="note">Bicycle / Motorcycle / Car = Jump over stones! Football = Kick ball!</p></div></di
+javascript
+if(low.includes('who are you'))
+
+3. Paste THIS RIGHT BEFORE IT:
+
+javascript
+if(low.includes('who developed')||low.includes('who made')||low.includes('who created')||low.includes('who built')) return 'I was developed by EUGINE! Eugine, 16 years old, from Nyamira, Kenya! 🇰🇪 He built me from Nyamira To The World! He is the Boss!';
+
+
+
 
 <script>
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
