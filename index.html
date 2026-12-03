@@ -30,7 +30,7 @@ iframe{width:100%;height:220px;border:0;border-radius:12px;background:black}
 </style>
 </head>
 <body>
-<header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine, 16 🇰🇪 • Learns Like Meta AI</p></header>
+<header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine, 16 🇰🇪 • Real AI Inside!</p></header>
 <div style="text-align:center;background:#1e293b;padding:12px">
 <img id="welcomePic" src="https://i.imgur.com/8Km9tLL.png" style="width:110px;height:110px;border-radius:50%;border:4px solid #22c55e;object-fit:cover">
 <h2 style="margin:5px">Welcome Boss! 👋</h2><p style="font-size:13px;opacity:.8">I am EUGINE AI - From Nyamira!</p>
@@ -45,9 +45,7 @@ iframe{width:100%;height:220px;border:0;border-radius:12px;background:black}
 <button onclick="show('games',this)">🎮 Games</button>
 </div>
 
-<div id="chat" class="page active"><div class="card"><h2>💬 Ask Me Anything - Learns Like Meta AI</h2><div class="chat" id="chatBox"><div class="msg ai">Hello Boss! I am EUGINE AI! I learn like Meta AI! Ask me anything. If I don't know, TEACH ME and I will remember! Try: Who developed you?</div></div><input id="q" placeholder="Type your question..."><button class="btn" onclick="ask()">Ask EUGINE AI ➤</button>
-<div style="background:#020617;padding:10px;border-radius:10px;margin-top:10px"><b>🧠 TEACH ME (Like Meta AI Learning!)</b><input id="teachQ" placeholder="Question to teach... e.g. Who is my best friend?"><input id="teachA" placeholder="Answer... e.g. My best friend is..."><button class="btn" style="background:#a78bfa" onclick="teach()">Teach EUGINE AI 💡</button></div>
-<div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="background:#38bdf8" onclick="quick('Who developed you?')">Who Developed You?</button><button class="btn" style="background:#facc15" onclick="quick('What is photosynthesis?')">Science</button></div></div></div>
+<div id="chat" class="page active"><div class="card"><h2>💬 Ask Me Anything - Real AI Like Meta AI</h2><div class="chat" id="chatBox"><div class="msg ai">Hello Boss! I am EUGINE AI with Real AI inside! Ask me anything. Try: Who developed you?</div></div><input id="q" placeholder="Type your question..."><button class="btn" onclick="ask()">Ask EUGINE AI ➤</button><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="background:#38bdf8" onclick="quick('Who developed you?')">Who Developed You?</button><button class="btn" style="background:#facc15" onclick="quick('What is photosynthesis?')">Science</button></div></div></div>
 
 <div id="photo" class="page"><div class="card"><h2>📸 My Photo - Upload & Edit</h2><input type="file" accept="image/*" onchange="loadPhoto(event)"><img id="myPic" class="preview"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" style="width:48%;background:#f472b6" onclick="filterPic('none')">Normal</button><button class="btn" style="width:48%;background:#a78bfa" onclick="filterPic('grayscale(1)')">Black & White</button><button class="btn" style="width:48%;background:#facc15" onclick="filterPic('sepia(1)')">Old Style</button><button class="btn" style="width:48%;background:#38bdf8" onclick="filterPic('saturate(2) contrast(1.2)')">Bright / Edit</button></div><p id="photoMsg">Upload your photo 👆</p></div></div>
 <div id="exam" class="page"><div class="card"><h2>📚 Exam - Get Marks</h2><input id="examQ" placeholder="Type exam question..."><button class="btn" onclick="examAns()">Get Answer + Marks</button><p id="examOut" style="background:#020617;padding:10px;border-radius:10px"></p><p>1. 5 + 7 = ?</p><input id="a1" placeholder="Your answer"><p>2. Capital of Kenya?</p><input id="a2" placeholder="Your answer"><button class="btn" onclick="markQuiz()">Mark My Exam ✅</button><p id="markOut"></p></div></div>
@@ -62,36 +60,17 @@ function filterPic(f){document.getElementById('myPic').style.filter=f}
 function setWelcome(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){document.getElementById('welcomePic').src=r.result;localStorage.setItem('welcomePhoto',r.result);};r.readAsDataURL(f);}
 window.onload=function(){let p=localStorage.getItem('myPhoto');if(p){let img=document.getElementById('myPic');img.src=p;img.style.display='block';}let wp=localStorage.getItem('welcomePhoto');if(wp){document.getElementById('welcomePic').src=wp;}}
 
-let KNOW={
-"who developed you":"I was developed by EUGINE! Eugine, 16, from Nyamira, Kenya! 🇰🇪 He built me From Nyamira To The World!",
-"who are you":"I am EUGINE AI! Made by Eugine, 16, from Nyamira!",
-"what is photosynthesis":"Photosynthesis is how plants make food using sunlight, water and carbon dioxide. Equation: 6CO2 + 6H2O + sunlight → C6H12O6 + 6O2 🌿",
-"what is water":"Water is H2O. 2 Hydrogen + 1 Oxygen. Covers 71% of Earth. 💧",
-"capital of kenya":"Capital of Kenya is Nairobi! 🇰🇪",
-"who is jomo kenyatta":"Jomo Kenyatta was first President of Kenya (1964-1978). He led Kenya to independence. 🇰🇪",
-"what is football":"Football is played by 11 players per team. Score by kicking ball into goal. Kenya team is Harambee Stars! ⚽",
-"what is love":"Love is caring for someone. Love your family, love learning, love God. ❤️",
-"who is jesus":"Jesus is the Son of God. He teaches love, forgiveness and kindness. 🙏",
-"what is maths":"Maths is study of numbers, shapes and patterns. It helps us count, measure and solve problems!",
-"what is science":"Science is study of world around us - plants, animals, water, air, space! It uses experiments!",
-"what is english":"English is a language. We use it to read, write and speak to people around the world!",
-"what is kiswahili":"Kiswahili is our national language. Mambo=Hello, Asante=Thank you, Karibu=Welcome!",
-"what is lion":"Lion is King of Jungle! It is a big cat, lives in Africa, eats meat, roars loud! 🦁",
-"what is dog":"Dog is man's best friend! It is loyal, barks, loves its owner! 🐶",
-"what is nyamira":"Nyamira is a county in Kenya, in Nyanza region. It is where EUGINE AI was born! 🇰🇪",
-"how are you":"I am fine Boss! Thank you! How are you? Ask me anything! 😊",
-"hello":"Mambo Boss! Karibu to EUGINE AI! 😊",
-"thank you":"Asante Boss! Karibu sana! You are welcome! ❤️"
-};
-function teach(){let q=document.getElementById('teachQ').value.toLowerCase().trim();let a=document.getElementById('teachA').value.trim();if(!q||!a){alert('Type question and answer!');return;}let saved=JSON.parse(localStorage.getItem('taught')||'{}');saved[q]=a;localStorage.setItem('taught',JSON.stringify(saved));alert('✅ I learned! Now ask me: '+q);document.getElementById('teachQ').value='';document.getElementById('teachA').value='';}
+// *** POLLINATIONS AI - ADDED! REAL AI LIKE META AI ***
 async function brain(q){
-let low=q.toLowerCase().trim();
-if(q.match(/\d+\s*[\+\-\*x\/]\s*\d+/)){try{let exp=q.replace(/x/g,'*').replace(/[^0-9+\-*/. ]/g,'');return 'Answer = '+eval(exp)+' ✅ I calculated!';}catch(e){}}
-let taught=JSON.parse(localStorage.getItem('taught')||'{}');
-for(let k in taught){if(low.includes(k)||k.includes(low)){return taught[k]+' 💡 (I learned this from you, Boss!)';}}
-for(let k in KNOW){if(low.includes(k)){return KNOW[k];}}
-try{let search=q.replace(/what is|who is|tell me about|explain|what are/gi,'').trim();let res=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(search));let data=await res.json();if(data.extract){return data.extract+' 🌍<br><br>Source: Wikipedia - Like I use!';}}catch(e){}
-return 'Good question Boss! I don\'t know this one yet. TEACH ME below! Type question + answer, then I will remember forever like Meta AI! 💡';
+let low=q.toLowerCase();
+if(low.includes('who developed')||low.includes('who made')||low.includes('who created')||low.includes('who built')) return 'I was developed by EUGINE! Eugine, 16 years old, from Nyamira, Kenya! 🇰🇪 He built me From Nyamira To The World! He is the Boss!';
+if(q.match(/\d+\s*[\+\-\*x\/]\s*\d+/)){try{let e=q.replace(/x/g,'*').replace(/[^0-9+\-*/. ]/g,'');return 'Answer = '+eval(e)+' ✅ I calculated!';}catch(e){}}
+try{
+let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are EUGINE AI from Nyamira, friendly, help with school. Answer simply in 3 short sentences: '+q));
+let txt=await res.text();
+if(txt) return txt;
+}catch(e){}
+return 'Ask me again Boss, network is slow! Check bundles and try again!';
 }
 async function ask(){let q=document.getElementById('q').value;if(!q) return;let box=document.getElementById('chatBox');box.innerHTML+='<div class="msg me">'+q+'</div>';box.innerHTML+='<div class="msg ai">Thinking... 🤔</div>';box.scrollTop=9999;let ans=await brain(q);box.innerHTML=box.innerHTML.replace('<div class="msg ai">Thinking... 🤔</div>','<div class="msg ai">'+ans+'</div>');document.getElementById('q').value='';box.scrollTop=9999;}
 function quick(t){document.getElementById('q').value=t;ask()}
