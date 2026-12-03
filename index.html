@@ -30,6 +30,32 @@ iframe{width:100%;height:220px;border:0;border-radius:12px;background:black}
 .note{font-size:13px;opacity:.8}
 </style>
 </head>
+
+html
+<!-- WELCOMING PHOTO -->
+<div style="text-align:center;background:#1e293b;padding:12px">
+<img id="welcomePic" src="https://i.imgur.com/8Km9tLL.png" style="width:110px;height:110px;border-radius:50%;border:4px solid #22c55e;object-fit:cover">
+<h2 style="margin:5px">Welcome Boss! 👋</h2>
+<p style="font-size:13px;opacity:.8">I am EUGINE AI - From Nyamira!</p>
+<input type="file" accept="image/*" onchange="setWelcome(event)" style="background:#334155;color:white">
+<p style="font-size:11px">Tap above to put YOUR welcoming photo!</p>
+</div>
+<script>
+function setWelcome(e){
+let f=e.target.files[0];
+let r=new FileReader();
+r.onload=function(){
+document.getElementById('welcomePic').src=r.result;
+localStorage.setItem('welcomePhoto',r.result);
+};
+r.readAsDataURL(f);
+}
+let wp=localStorage.getItem('welcomePhoto');
+if(wp){document.getElementById('welcomePic').src=wp;}
+</script>
+
+
+
 <body>
 <header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine, 16 🇰🇪</p></header>
 <div class="tabs">
