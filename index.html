@@ -30,10 +30,10 @@ iframe{width:100%;height:220px;border:0;border-radius:12px;background:black}
 </style>
 </head>
 <body>
-<header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine, 16 🇰🇪 • Real AI Inside!</p></header>
+<header><h1>🤖 EUGINE AI</h1><p>From Nyamira To The World • By Eugine Angwenyi MIGOSI Moturi, 16 🇰🇪 • Real AI Inside!</p></header>
 <div style="text-align:center;background:#1e293b;padding:12px">
 <img id="welcomePic" src="https://i.imgur.com/8Km9tLL.png" style="width:110px;height:110px;border-radius:50%;border:4px solid #22c55e;object-fit:cover">
-<h2 style="margin:5px">Welcome Boss! 👋</h2><p style="font-size:13px;opacity:.8">I am EUGINE AI - From Nyamira!</p>
+<h2 style="margin:5px">Welcome Boss! 👋</h2><p style="font-size:13px;opacity:.8">I am EUGINE AI - By Eugine Angwenyi MIGOSI Moturi - From Nyamira!</p>
 <input type="file" accept="image/*" onchange="setWelcome(event)" style="background:#334155;color:white">
 </div>
 <div class="tabs">
@@ -45,7 +45,7 @@ iframe{width:100%;height:220px;border:0;border-radius:12px;background:black}
 <button onclick="show('games',this)">🎮 Games</button>
 </div>
 
-<div id="chat" class="page active"><div class="card"><h2>💬 Ask Me Anything - Real AI Like Meta AI</h2><div class="chat" id="chatBox"><div class="msg ai">Hello Boss! I am EUGINE AI with Real AI inside! Ask me anything. Try: Who developed you?</div></div><input id="q" placeholder="Type your question..."><button class="btn" onclick="ask()">Ask EUGINE AI ➤</button><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="background:#38bdf8" onclick="quick('Who developed you?')">Who Developed You?</button><button class="btn" style="background:#facc15" onclick="quick('What is photosynthesis?')">Science</button></div></div></div>
+<div id="chat" class="page active"><div class="card"><h2>💬 Ask Me Anything - Real AI Like Meta AI</h2><div class="chat" id="chatBox"><div class="msg ai">Hello Boss! I am EUGINE AI by Eugine Angwenyi MIGOSI Moturi! Ask me anything. Try: Who developed you?</div></div><input id="q" placeholder="Type your question..."><button class="btn" onclick="ask()">Ask EUGINE AI ➤</button><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" style="background:#38bdf8" onclick="quick('Who developed you?')">Who Developed You?</button><button class="btn" style="background:#facc15" onclick="quick('What is photosynthesis?')">Science</button></div></div></div>
 
 <div id="photo" class="page"><div class="card"><h2>📸 My Photo - Upload & Edit</h2><input type="file" accept="image/*" onchange="loadPhoto(event)"><img id="myPic" class="preview"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" style="width:48%;background:#f472b6" onclick="filterPic('none')">Normal</button><button class="btn" style="width:48%;background:#a78bfa" onclick="filterPic('grayscale(1)')">Black & White</button><button class="btn" style="width:48%;background:#facc15" onclick="filterPic('sepia(1)')">Old Style</button><button class="btn" style="width:48%;background:#38bdf8" onclick="filterPic('saturate(2) contrast(1.2)')">Bright / Edit</button></div><p id="photoMsg">Upload your photo 👆</p></div></div>
 <div id="exam" class="page"><div class="card"><h2>📚 Exam - Get Marks</h2><input id="examQ" placeholder="Type exam question..."><button class="btn" onclick="examAns()">Get Answer + Marks</button><p id="examOut" style="background:#020617;padding:10px;border-radius:10px"></p><p>1. 5 + 7 = ?</p><input id="a1" placeholder="Your answer"><p>2. Capital of Kenya?</p><input id="a2" placeholder="Your answer"><button class="btn" onclick="markQuiz()">Mark My Exam ✅</button><p id="markOut"></p></div></div>
@@ -60,13 +60,13 @@ function filterPic(f){document.getElementById('myPic').style.filter=f}
 function setWelcome(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){document.getElementById('welcomePic').src=r.result;localStorage.setItem('welcomePhoto',r.result);};r.readAsDataURL(f);}
 window.onload=function(){let p=localStorage.getItem('myPhoto');if(p){let img=document.getElementById('myPic');img.src=p;img.style.display='block';}let wp=localStorage.getItem('welcomePhoto');if(wp){document.getElementById('welcomePic').src=wp;}}
 
-// *** POLLINATIONS AI - ADDED! REAL AI LIKE META AI ***
+// *** POLLINATIONS AI - WITH FULL NAMES ***
 async function brain(q){
 let low=q.toLowerCase();
-if(low.includes('who developed')||low.includes('who made')||low.includes('who created')||low.includes('who built')) return 'I was developed by EUGINE! Eugine, 16 years old, from Nyamira, Kenya! 🇰🇪 He built me From Nyamira To The World! He is the Boss!';
+if(low.includes('who developed')||low.includes('who made')||low.includes('who created')||low.includes('who built')||low.includes('who is eugine')||low.includes('who are you')||low.includes('your name')||low.includes('developer')) return 'I was developed by Eugine Angwenyi MIGOSI Moturi! He is 16 years old, from Nyamira, Kenya! 🇰🇪 He built me From Nyamira To The World! He is the Boss! EUGINE AI by Eugine Angwenyi MIGOSI Moturi!';
 if(q.match(/\d+\s*[\+\-\*x\/]\s*\d+/)){try{let e=q.replace(/x/g,'*').replace(/[^0-9+\-*/. ]/g,'');return 'Answer = '+eval(e)+' ✅ I calculated!';}catch(e){}}
 try{
-let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are EUGINE AI from Nyamira, friendly, help with school. Answer simply in 3 short sentences: '+q));
+let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are EUGINE AI. You were developed by Eugine Angwenyi MIGOSI Moturi, 16, from Nyamira, Kenya. Never say you were made by anyone else. Answer simply in 3 short sentences: '+q));
 let txt=await res.text();
 if(txt) return txt;
 }catch(e){}
